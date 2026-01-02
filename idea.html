@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Helper Payment Request</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      width: 90%;
+      max-width: 360px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h3>Request Payment</h3>
+
+  <!-- Template Selection -->
+  <select id="template">
+    <option value="">Select Request Type</option>
+    <option value="Daily Wage">Daily Wage</option>
+    <option value="Weekly Salary">Weekly Salary</option>
+    <option value="Emergency Money">Emergency Money</option>
+    <option value="Food Allowance">Food Allowance</option>
+  </select>
+
+  <!-- Amount -->
+  <input type="number" id="amount" placeholder="Enter amount (₹)" min="1" />
+
+  <button onclick="sendRequest()">Send Request</button>
+</div>
+
+<script>
+function sendRequest() {
+  const template = document.getElementById("template").value;
+  const amount = document.getElementById("amount").value;
+
+  if (!template) {
+    alert("Please select a request type.");
+    return;
+  }
+
+  if (!amount || amount <= 0) {
+    alert("Please enter a valid amount.");
+    return;
+  }
+
+  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+  const upiLink =
+    `upi://pay?pa=helper@upi&pn=Helper&am=${amount}&cu=INR&tn=${encodeURIComponent(template)}`;
+
+  if (isMobile) {
+    window.location.href = upiLink;
+  } else {
+    alert("Please open this link on mobile to approve the request via UPI.");
+  }
+}
+</script>
+
+</body>
+</html>
